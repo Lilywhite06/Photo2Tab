@@ -1,0 +1,1622 @@
+{
+  "meter": [
+    4,
+    4
+  ],
+  "tempo": 96,
+  "ticks_per_quarter": 960,
+  "tuning_high_to_low": [
+    "E4",
+    "B3",
+    "G3",
+    "D3",
+    "A2",
+    "E2"
+  ],
+  "sheets": [
+    {
+      "image": "01-pitches-and-beams.png",
+      "measures": [
+        1,
+        4
+      ]
+    },
+    {
+      "image": "02-effects-and-rests.png",
+      "measures": [
+        5,
+        8
+      ]
+    },
+    {
+      "image": "03-dots-and-triplets.png",
+      "measures": [
+        9,
+        12
+      ]
+    }
+  ],
+  "bars": [
+    {
+      "measure": 1,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              6,
+              0
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              5,
+              1
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              2
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              3
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              4
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              5
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              10
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              12
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 2,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              7
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 720,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              8
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              9
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1200,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              10
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              5,
+              11
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1680,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              13
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              "x"
+            ],
+            [
+              4,
+              "x"
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              15
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3120,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              16
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              17
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 3,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              18
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 240,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              19
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 720,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              20
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              21
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              22
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1680,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              23
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              24
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              "x"
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2640,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              5,
+              "x"
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              0
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3120,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              2
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              6,
+              3
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 4,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 120,
+          "base": 32,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              0
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 120,
+          "duration_ticks": 120,
+          "base": 32,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              5
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 240,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              7
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              9
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              5
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              7
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2160,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              14
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              15
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2640,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              16
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              "x"
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              24
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 5,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              17
+            ]
+          ],
+          "effects": [
+            "circled T",
+            "P"
+          ]
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              10
+            ]
+          ],
+          "effects": [
+            "H"
+          ]
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              13
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              15
+            ]
+          ],
+          "effects": [
+            "T",
+            "P"
+          ]
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              10
+            ]
+          ],
+          "effects": [
+            "H"
+          ]
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              10
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 6,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              9
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              10
+            ]
+          ],
+          "effects": [
+            "B1R"
+          ]
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              12
+            ]
+          ],
+          "effects": [
+            "V"
+          ]
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              10
+            ]
+          ],
+          "effects": [
+            "V"
+          ]
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              13
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 7,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              13
+            ]
+          ],
+          "effects": [
+            "Tie"
+          ]
+        },
+        {
+          "start_ticks": 480,
+          "duration_ticks": 1920,
+          "base": 2,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              13
+            ]
+          ],
+          "effects": [
+            "B2",
+            "V"
+          ]
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": true,
+          "notes": [],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              15
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 8,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 1920,
+          "base": 2,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              "x"
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              2
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              3
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 9,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 720,
+          "base": 8,
+          "dotted": true,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              8
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 720,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              10
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 1440,
+          "base": 4,
+          "dotted": true,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2400,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              13
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              15
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              12
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 10,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": true,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 320,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": true,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              14
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 640,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": true,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              15
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 640,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": true,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              8
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1600,
+          "duration_ticks": 640,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": true,
+          "rest": true,
+          "notes": [],
+          "effects": []
+        },
+        {
+          "start_ticks": 2240,
+          "duration_ticks": 640,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": true,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              10
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              12
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 11,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              9
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 320,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              8
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 640,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 1,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              7
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 960,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1280,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1600,
+          "duration_ticks": 320,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": 2,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              1,
+              10
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 960,
+          "base": 4,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              5,
+              10
+            ]
+          ],
+          "effects": []
+        }
+      ]
+    },
+    {
+      "measure": 12,
+      "events": [
+        {
+          "start_ticks": 0,
+          "duration_ticks": 1440,
+          "base": 4,
+          "dotted": true,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              2,
+              15
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 1440,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": true,
+          "notes": [],
+          "effects": []
+        },
+        {
+          "start_ticks": 1920,
+          "duration_ticks": 720,
+          "base": 8,
+          "dotted": true,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": true,
+          "notes": [],
+          "effects": []
+        },
+        {
+          "start_ticks": 2640,
+          "duration_ticks": 240,
+          "base": 16,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              4,
+              12
+            ]
+          ],
+          "effects": []
+        },
+        {
+          "start_ticks": 2880,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              7
+            ]
+          ],
+          "effects": [
+            "slide"
+          ]
+        },
+        {
+          "start_ticks": 3360,
+          "duration_ticks": 480,
+          "base": 8,
+          "dotted": false,
+          "triplet_group": null,
+          "bracket": false,
+          "rest": false,
+          "notes": [
+            [
+              3,
+              9
+            ]
+          ],
+          "effects": [
+            "staccato"
+          ]
+        }
+      ]
+    }
+  ]
+}

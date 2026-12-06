@@ -1,0 +1,4 @@
+numpy==2.3.5
+Pillow==12.3.0
+PyGuitarPro==0.10.1
+attrs==25.4.0
