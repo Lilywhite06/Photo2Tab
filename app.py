@@ -240,8 +240,9 @@ class Photo2Tab:
         self.note_effects.clear()
         self.editor.configure(state="normal")
         self.editor.delete("1.0", "end")
+        detect_techniques = self.detect_techniques.get()
         try:
-            self.result = recognize(capture.image)
+            self.result = recognize(capture.image, detect_slides=detect_techniques)
         except ValueError as error:
             self._status(str(error), WARNING)
             self.editor.configure(state="disabled")
@@ -249,7 +250,7 @@ class Photo2Tab:
             self._update_controls()
             return
         warnings = self.result.warnings
-        if self.detect_techniques.get():
+        if detect_techniques:
             try:
                 self.tapping_marks = find_tapping(capture.image, self.result.measures)
                 for effect in find_engraved_techniques(capture.image, self.result.measures):

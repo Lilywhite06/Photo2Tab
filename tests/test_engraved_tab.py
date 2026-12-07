@@ -3,9 +3,10 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import guitarpro
-from guitarpro.models import BeatStatus, BendType, NoteType, SlapEffect, Song, TupletBracket
+from guitarpro.models import BeatStatus, BendType, NoteType, SlapEffect, SlideType, Song, TupletBracket
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from engraved_effects import find_engraved_techniques
 from recognizer import recognize
 from samples import SAMPLE_NOTES, sample_image
 from score import append_measures, parse_preview
@@ -381,6 +382,92 @@ class EngravedEffectsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "延音缺少"):
                 append_measures(path, parse_preview("2:10[Tie]/1"))
             self.assertEqual(path.read_bytes(), before)
+
+
+class SlideTests(unittest.TestCase):
+    @staticmethod
+    def compact_tab(*, slides: bool):
+        background = "#f5f5f5"
+        image = Image.new("RGB", (460, 151), background)
+        draw = ImageDraw.Draw(image)
+        font = ImageFont.truetype("arial.ttf", 20)
+        top, spacing = 42, 17
+        for y in range(top, top + 6 * spacing, spacing):
+            draw.line((0, y, image.width - 1, y), fill="#8a8a8a")
+        for x in (9, 450):
+            draw.line((x, top, x, top + 5 * spacing), fill="black", width=2)
+        frets = ((47, 3, 7), (93, 3, 5), (133, 3, 4), (161, 3, 5), (190, 3, 4),
+                 (226, 4, 5), (256, 4, 7), (336, 3, 12), (374, 3, 10), (413, 3, 9))
+        edges = {}
+        for x, string, fret in frets:
+            y = top + (string - 1) * spacing
+            text = str(fret)
+            a, b, c, d = font.getbbox(text)
+            ox, oy = round(x - (a + c) / 2), round(y - (b + d - 1) / 2)
+            draw.rectangle((ox + a - 1, oy + b - 1, ox + c, oy + d), fill=background)
+            draw.text((ox, oy), text, font=font, fill="black")
+            edges[x] = (ox + a, ox + c, y)
+        draw.arc((133, 57, 190, 75), 180, 360, fill="black", width=2)
+        draw.arc((336, 54, 413, 75), 180, 360, fill="black", width=2)
+        if slides:
+            for start, end, rise in ((226, 256, 5), (336, 374, -5), (374, 413, -5)):
+                left, y = edges[start][1:]
+                draw.line((left, y + rise, edges[end][0] - 1, y - rise), fill="black", width=2)
+        return image
+
+    def test_reads_slides_and_recovers_merged_frets_without_stems(self):
+        source = self.compact_tab(slides=True)
+        for image in (source, ImageOps.invert(source)):
+            with self.subTest(background=image.getpixel((0, 0))):
+                original = recognize(image)
+                self.assertIn(((4, None),), note_rows(original)[0])
+                result = recognize(image, detect_slides=True)
+                self.assertEqual(note_rows(result), (
+                    (((3, 7),), ((3, 5),), ((3, 4),), ((3, 5),), ((3, 4),),
+                     ((4, 5),), ((4, 7),), ((3, 12),), ((3, 10),), ((3, 9),)),
+                ))
+                self.assertIsNone(result.measures[0].durations)
+                effects = find_engraved_techniques(image, result.measures)
+                self.assertEqual({(mark.column, mark.string, mark.code) for mark in effects}, {
+                    ((0, 5), 4, "S"), ((0, 7), 3, "SL"), ((0, 8), 3, "SL"),
+                })
+
+    def test_slurs_without_diagonals_do_not_change_recognition(self):
+        image = self.compact_tab(slides=False)
+        result = recognize(image, detect_slides=True)
+        self.assertEqual(result, recognize(image))
+        self.assertEqual(find_engraved_techniques(image, result.measures), [])
+
+    def test_round_trips_native_slides_on_source_notes(self):
+        with NamedTemporaryFile(suffix=".gp5", delete_on_close=False) as handle:
+            guitarpro.write(Song(), handle, version=(5, 1, 0))
+            handle.close()
+            bars = parse_preview("2:8+3:5[S]/4 3:7[SL]/4 3:9/4 3:8[SL]/4\n3:5/1")
+            self.assertEqual(append_measures(handle.name, bars), (2, 3))
+            self.assertEqual(append_measures(handle.name, parse_preview("2:9/1")), (4, 4))
+            song = guitarpro.parse(handle.name)
+        first, second = song.tracks[0].measures[1:3]
+        beats = first.voices[0].beats
+        self.assertEqual([(n.string, n.value, n.effect.slides) for n in beats[0].notes], [
+            (2, 8, []), (3, 5, [SlideType.shiftSlideTo]),
+        ])
+        self.assertEqual([beat.notes[0].effect.slides for beat in beats[1:]], [
+            [SlideType.legatoSlideTo], [], [SlideType.legatoSlideTo],
+        ])
+        self.assertEqual(second.voices[0].beats[0].notes[0].effect.slides, [])
+
+    def test_invalid_slide_links_leave_the_score_intact(self):
+        with NamedTemporaryFile(suffix=".gp5", delete_on_close=False) as handle:
+            guitarpro.write(Song(), handle, version=(5, 1, 0))
+            handle.close()
+            target = Path(handle.name)
+            saved = target.read_bytes()
+            for preview in ("3:5[S]/2 3:5/2", "3:5[SL]/2 4:7/2", "3:5[S]/4 -/4 3:7/2",
+                            "3:5[S]/1", "3:5[S][SL]/2 3:7/2", "3:5[H][SL]/2 3:7/2", "3:5[S]\n3:7"):
+                with self.subTest(preview=preview):
+                    with self.assertRaisesRegex(ValueError, "滑弦|冲突的技法"):
+                        append_measures(target, parse_preview(preview))
+                    self.assertEqual(target.read_bytes(), saved)
 
 
 if __name__ == "__main__":

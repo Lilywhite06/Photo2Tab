@@ -659,7 +659,7 @@ def _uses_open_edge(bar: Measure, system: _System) -> bool:
 
 def _read_engraved_variant(
     gray: np.ndarray, system: _System, background: int, baseline: list[Measure], top_limit: int, bottom_limit: int,
-    *, staff_gray: np.ndarray, staff_background: int,
+    *, staff_gray: np.ndarray, staff_background: int, detect_slides: bool,
 ) -> list[Measure]:
     if not system.bars:
         return []
@@ -715,6 +715,11 @@ def _read_engraved_variant(
                 if sum(value is not None for value in alternate[0] or ()) > measured:
                     bar.durations, bar.rests, bar.rhythm_marks = alternate
             if bar.durations is None and not bar.rests:
+                if detect_slides and previous is not None and previous.durations is None and not previous.rests:
+                    from engraved_effects import recovers_slide_frets
+
+                    if recovers_slide_frets(gray, previous, bar, system.spacing):
+                        selected[bar.box] = bar
                 continue
             bar.engraved = True
             if previous is None or previous is bar or rank(bar, reference_length) >= rank(previous, reference_length):
@@ -760,8 +765,8 @@ def _bars_align(first: _System, second: _System) -> bool:
 _PARALLEL_ERROR = "截图包含无法确定的并行 TAB，请框选其中一条轨道再识别。"
 
 
-def recognize(image: Image.Image) -> Recognition:
-    """Read complete measures, ordered by system and then by horizontal position."""
+def recognize(image: Image.Image, *, detect_slides: bool = False) -> Recognition:
+    """Read measures in staff order, optionally rereading fret glyphs joined by slides."""
     if not isinstance(image, Image.Image) or image.width < 36 or image.height < 24:
         raise ValueError("截图太小，请框选完整的六线谱。")
     gray = _tab_grayscale(image)
@@ -813,7 +818,7 @@ def recognize(image: Image.Image) -> Recognition:
             _read_beam_durations(gray, system, bars, background, top_limit, bottom_limit)
         alternative = (_read_engraved_variant(
             gray, system, background, bars, top_limit, bottom_limit,
-            staff_gray=staff_gray, staff_background=staff_background,
+            staff_gray=staff_gray, staff_background=staff_background, detect_slides=detect_slides,
         ) if len(group) == 1 else [])
         open_edges = any(_uses_open_edge(bar, system) for bar in alternative)
         if alternative:

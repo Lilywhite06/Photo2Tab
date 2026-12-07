@@ -27,7 +27,8 @@ BENDS = {
         ("P", gp.BendType.prebend), ("PR", gp.BendType.prebendRelease),
     )
 }
-NOTE_EFFECTS = {"H", "P", "V", "Tie", *BENDS}
+SLIDES = {"S": gp.SlideType.shiftSlideTo, "SL": gp.SlideType.legatoSlideTo}
+NOTE_EFFECTS = {"H", "P", "V", "Tie", *BENDS, *SLIDES}
 ENCODING = "latin-1"  # Round-trip existing GP5 text bytes without changing their encoding.
 
 
@@ -188,14 +189,18 @@ def _notes_in(measure: gp.Measure) -> Bar:
 def _beat_content(measure: gp.Measure) -> list[tuple]:
     return [
         (beat.start, beat.status, beat.duration, beat.display.forceBracket, beat.display.tupletBracket, beat.effect.slapEffect,
-         sorted([(note.string, note.value, note.type, note.effect.hammer, note.effect.vibrato, note.effect.bend)
+         sorted([(note.string, note.value, note.type, note.effect.hammer,
+                          note.effect.vibrato, note.effect.bend, note.effect.slides)
                  for note in beat.notes], key=lambda note: note[0]))
         for beat in measure.voices[0].beats
     ]
 
 
 def _note_effect(codes: set[str]) -> gp.NoteEffect:
-    effect = gp.NoteEffect(hammer=bool(codes & {"H", "P"}), vibrato="V" in codes)
+    effect = gp.NoteEffect(
+        hammer=bool(codes & {"H", "P"}), vibrato="V" in codes,
+        slides=[slide for code, slide in SLIDES.items() if code in codes],
+    )
     for code in codes & BENDS.keys():
         semitones, bend_type = BENDS[code]
         # GP5 stores 25 units per quarter tone. PyGuitarPro's point values count those steps.
@@ -280,6 +285,8 @@ def _add_bar(song: gp.Song, bar: TimedBar, preferred: int | None) -> None:
         position += duration.time
 
     remaining = header.start + length - position
+    if remaining and any(mark.column == len(bar.columns) - 1 and mark.code in SLIDES for mark in bar.note_marks):
+        raise ValueError(f"第 {header.number} 小节的草稿时值会补休止，跨小节滑弦需要紧邻的下一音。请核对时值。")
     for unit in DURATIONS:
         rest = gp.Duration(value=unit)
         while remaining >= rest.time:
@@ -322,12 +329,16 @@ def _validate_marks(bars: list[TimedBar]) -> None:
             if not isinstance(fret, int):
                 raise ValueError(f"本批第 {number} 小节的技法需要对应有品位的音符。")
             legato = codes & {"H", "P"}
-            if len(legato) > 1 or len(codes & BENDS.keys()) > 1:
+            slides = codes & SLIDES.keys()
+            if len(legato | slides) > 1 or len(codes & BENDS.keys()) > 1:
                 raise ValueError(f"本批第 {number} 小节的同一个音有冲突的技法。")
-            if legato:
+            if legato or slides:
                 following = offset + index + 1
                 next_fret = columns[following].get(string) if following < len(columns) else None
-                if not isinstance(next_fret, int) or next_fret == fret or (next_fret > fret) != ("H" in legato):
+                distinct = isinstance(next_fret, int) and next_fret != fret
+                if slides and not distinct:
+                    raise ValueError(f"本批第 {number} 小节的滑弦需要连到下一音组的同弦不同品。请核对 [S] 或 [SL]。")
+                if legato and (not distinct or (next_fret > fret) != ("H" in legato)):
                     raise ValueError(f"本批第 {number} 小节的击弦或勾弦缺少相应的下一音。请核对 [H] 或 [P]。")
         offset += max(1, len(bar.columns))
 

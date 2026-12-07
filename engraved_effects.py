@@ -89,6 +89,10 @@ def _pitched(onset: _Onset) -> list[DetectedNote]:
     return [note for note in onset.notes if note.confident and isinstance(note.fret, int)]
 
 
+def _tone_x(note: DetectedNote) -> float:
+    return (note.box[0] + note.box[2] - 1) / 2
+
+
 def _tone_y(note: DetectedNote) -> float:
     return (note.box[1] + note.box[3] - 1) / 2
 
@@ -304,8 +308,179 @@ def _without_barlines(ink: np.ndarray, bars: list[tuple[int, Measure]], x0: int,
     return result
 
 
+def _technique_ink(pixels: np.ndarray) -> np.ndarray:
+    return pixels <= np.minimum(185, np.median(pixels, axis=1) - 28)[:, None]
+
+
+def _slide_box(first: DetectedNote, second: DetectedNote, ink: np.ndarray,
+               origin: tuple[int, int], spacing: float) -> Box | None:
+    if (not first.confident or not second.confident or not isinstance(first.fret, int)
+            or not isinstance(second.fret, int) or first.fret == second.fret):
+        return None
+    x0, y0 = origin
+    left, right = first.box[2] - x0, second.box[0] - x0
+    top = max(first.box[1], second.box[1]) - y0
+    bottom = min(first.box[3], second.box[3]) - y0
+    width = right - left
+    if not (max(4, 0.30 * spacing) <= width <= 3.2 * spacing and top < bottom):
+        return None
+
+    rows, cols = np.nonzero(ink[top:bottom, left:right])
+    counts = np.bincount(cols, minlength=width)
+    occupied = np.flatnonzero(counts)
+    margin = max(1, round(0.27 * spacing))
+    if len(occupied) < max(4, 0.72 * width) or occupied[0] > margin or width - 1 - occupied[-1] > margin:
+        return None
+    # Fit the stroke through its column centers, allowing antialiasing and small gaps at the string line.
+    centers = np.bincount(cols, weights=rows, minlength=width)[occupied] / counts[occupied]
+    slope, intercept = np.polyfit(occupied, centers, 1)
+    direction = 1 if first.fret > second.fret else -1
+    rise = direction * slope * (occupied[-1] - occupied[0])
+    center_y = y0 + top + intercept + slope * (width - 1) / 2
+    if (not 0.22 * spacing <= rise <= 0.78 * spacing or not 0.18 <= abs(slope) <= 1.50
+            or abs(center_y - (_tone_y(first) + _tone_y(second)) / 2) > 0.22 * spacing):
+        return None
+    if np.mean(np.abs(rows - (intercept + slope * cols)) <= max(1.0, 0.12 * spacing)) < 0.86:
+        return None
+    return (x0 + left + int(occupied[0]), y0 + top + int(rows.min()),
+            x0 + left + int(occupied[-1]) + 1, y0 + top + int(rows.max()) + 1)
+
+
+def _slides_between(left: list[DetectedNote], right: list[DetectedNote], ink: np.ndarray,
+                    origin: tuple[int, int], spacing: float) -> list[tuple[DetectedNote, DetectedNote, Box]]:
+    targets = {note.string: note for note in right}
+    matches = []
+    for first in left:
+        second = targets.get(first.string)
+        if second is not None and (box := _slide_box(first, second, ink, origin, spacing)) is not None:
+            matches.append((first, second, box))
+    return matches
+
+
+@dataclass(frozen=True, slots=True)
+class _Slide:
+    column: tuple[int, int]
+    first: DetectedNote
+    second: DetectedNote
+    box: Box
+
+
+def _slurred_slides(chain: list[_Slide], ink: np.ndarray, origin: tuple[int, int], spacing: float) -> set[int]:
+    notes = [slide.first for slide in chain] + [chain[-1].second]
+    x0, y0 = origin
+    centers = np.array([_tone_x(note) - x0 for note in notes])
+    margin = max(2, round(0.40 * spacing))
+    left = max(0, round(centers[0]) - margin)
+    right = min(ink.shape[1], round(centers[-1]) + margin + 1)
+    top = min(note.box[1] for note in notes) - y0
+    bottom = max(note.box[3] for note in notes) - y0
+    reach = round(spacing)
+    regions = ((ink[max(0, top - reach):top, left:right], True),
+               (ink[bottom:bottom + reach, left:right], False))
+    slurred = set()
+    for region, above in regions:
+        arc_ink = region.copy()
+        stem_length = max(3, round(0.47 * spacing))
+        if len(arc_ink) >= stem_length:
+            # A slur may touch a rhythmic stem at either tip.
+            outside = arc_ink[:stem_length] if above else arc_ink[-stem_length:]
+            arc_ink[:, outside.all(axis=0)] = False
+        for mark in _connected_marks(arc_ink):
+            a, b, c, d = _mark_box(mark)
+            if c - a < 1.15 * spacing:
+                continue
+            start_distance = np.abs(centers - (left + a))
+            end_distance = np.abs(centers - (left + c - 1))
+            start, end = int(start_distance.argmin()), int(end_distance.argmin())
+            if start >= end or max(start_distance[start], end_distance[end]) > margin:
+                continue
+            glyph = np.zeros((d - b, c - a), dtype=bool)
+            for row, first, last in mark:
+                glyph[row - b, first - a:last - a] = True
+            if _slur(glyph, spacing):
+                slurred.update(range(start, end))
+    return slurred
+
+
+def _find_slides(onsets: list[_Onset], measures: list[Measure], ink: np.ndarray, origin: tuple[int, int],
+                 spacing: float, legato: set[tuple[tuple[int, int], int | None]]) -> list[Technique]:
+    rests = {(i, before) for i in {onset.key[0] for onset in onsets} for before, _, _ in measures[i].rests}
+    chains: list[list[_Slide]] = []
+    last_chain: dict[int, list[_Slide]] = {}
+    for left, right in zip(onsets, onsets[1:]):
+        bar, column = left.key
+        after = (bar, column + 1)
+        following = (bar + 1, 0) if after[1] == len(measures[bar].columns) else after
+        if right.key != following or after in rests or following in rests:
+            continue
+        for first, second, box in _slides_between(left.notes, right.notes, ink, origin, spacing):
+            if (left.key, first.string) in legato:
+                continue
+            chain = last_chain.get(first.string)
+            if chain is None or chain[-1].second is not first:
+                chain = []
+                chains.append(chain)
+                last_chain[first.string] = chain
+            chain.append(_Slide(left.key, first, second, box))
+
+    effects = []
+    for chain in chains:
+        slurred = _slurred_slides(chain, ink, origin, spacing)
+        effects.extend(Technique(slide.column, "SL" if i in slurred else "S", slide.box, slide.first.string)
+                       for i, slide in enumerate(chain))
+    return effects
+
+
+def recovers_slide_frets(gray: np.ndarray, original: Measure, candidate: Measure, spacing: float) -> bool:
+    """Verify a rhythm-free reread against existing fret positions and slide strokes."""
+    unknown = [note for column in original.columns for note in column if not note.confident]
+    remaining = {note.box: note for column in candidate.columns for note in column}
+    if not unknown or any(not note.confident for note in remaining.values()):
+        return False
+    original_chords = []
+    for column in original.columns:
+        chord = []
+        for note in column:
+            if not note.confident:
+                continue
+            matches = [box for box, other in remaining.items() if note.string == other.string and note.fret == other.fret
+                       and abs(_tone_x(note) - _tone_x(other)) <= max(2, 0.30 * spacing)]
+            if len(matches) != 1:
+                return False
+            del remaining[matches[0]]
+            chord.append((note.string, note.fret))
+        if chord:
+            original_chords.append(chord)
+    kept = [[(note.string, note.fret) for note in column if note.box not in remaining] for column in candidate.columns]
+    if [chord for chord in kept if chord] != original_chords:
+        return False
+
+    x0, y0, x1, y1 = candidate.box
+    ink = _technique_ink(gray[y0:y1, x0:x1])
+    endpoints = {note.box for left, right in zip(candidate.columns, candidate.columns[1:])
+                 for first, second, _ in _slides_between(left, right, ink, (x0, y0), spacing)
+                 for note in (first, second)}
+    if not endpoints:
+        return False
+    unverified = remaining.keys() - endpoints
+    tolerance = max(1, round(0.10 * spacing))
+    for note in unknown:
+        left, top, right, bottom = note.box
+        matches = [box for box, other in remaining.items()
+                   if other.string == note.string and left <= _tone_x(other) < right]
+        if matches:
+            if len(matches) == 1 and max(abs(a - b) for a, b in zip(note.box, matches[0])) <= tolerance:
+                unverified.discard(matches[0])
+            continue
+        # A slur close to the next string can appear as an unreadable fret in the original pass.
+        glyph = ink[top - y0:bottom - y0, left - x0:right - x0]
+        if not glyph.any() or not _slur(glyph, spacing):
+            return False
+    return not unverified
+
+
 def find_engraved_techniques(image: Image.Image, measures: list[Measure]) -> list[Technique]:
-    """Find explicit T/P/H, bends, vibrato and ties in the engraved layout."""
+    """Find explicit T/P/H, bends, vibrato, ties and connecting slides."""
     staves = defaultdict(list)
     for index, measure in enumerate(measures):
         if measure.columns:
@@ -322,17 +497,18 @@ def find_engraved_techniques(image: Image.Image, measures: list[Measure]) -> lis
         x1 = max(bar.box[2] for _, bar in bars)
         y0 = max(previous_bottom, top - round(4.0 * spacing), 0)
         previous_bottom = bottom
-        pixels = gray[y0:bottom, x0:x1]
-        row_background = np.median(pixels, axis=1)
-        ink = pixels <= np.minimum(185, row_background - 28)[:, None]
-        onsets = [_Onset((i, j), float(np.median([(note.box[0] + note.box[2] - 1) / 2 for note in column])), column)
+        slide_pixels = gray[y0:bottom + round(spacing), x0:x1]
+        pixels = slide_pixels[:bottom - y0]
+        slide_ink = _technique_ink(slide_pixels)
+        ink = slide_ink[:len(pixels)]
+        onsets = [_Onset((i, j), float(np.median([_tone_x(note) for note in column])), column)
                   for i, bar in bars for j, column in enumerate(bar.columns) if column]
         for index, onset in enumerate(onsets):
             effects.extend(_tie(onset, onsets[index - 1] if index else None, ink, (x0, y0), spacing))
         line_top = max(1, top - y0 + round(0.35 * spacing))
         line_bottom = min(len(ink) - 1, bottom - y0 - round(0.35 * spacing))
-        marks_ink = _without_barlines(ink, bars, x0, line_top, line_bottom)
-        for mark in _connected_marks(marks_ink):
+        marks_ink = _without_barlines(slide_ink, bars, x0, line_top, line_bottom)
+        for mark in _connected_marks(marks_ink[:len(ink)]):
             left, upper, right, lower = bounds = _mark_box(mark)
             if y0 + upper >= top:
                 continue
@@ -356,4 +532,6 @@ def find_engraved_techniques(image: Image.Image, measures: list[Measure]) -> lis
                 effect = _bend(glyph, pixels, ink, bounds, (x0, y0), onsets, spacing)
                 if effect is not None:
                     effects.append(effect)
+        legato = {(effect.column, effect.string) for effect in effects if effect.code in {"H", "P"}}
+        effects.extend(_find_slides(onsets, measures, marks_ink, (x0, y0), spacing, legato))
     return effects
